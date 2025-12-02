@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DECA Test Generator — Advanced</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://unpkg.com/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.19/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DECA Test Generator — Advanced</h1>
+      <p class="lead">Upload PDFs, DOCX, CSV, JSON. Extract MCQs, detect answers, OCR scanned PDFs, take timed tests (1h30m), paginate, and create variants.</p>
+    </header>
+
+    <section class="uploader">
+      <label class="btn">
+        Add files (PDF / DOCX / CSV / JSON)
+        <input id="fileInput" type="file" multiple accept=".pdf,application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.csv,application/json" />
+      </label>
+      <button id="loadExample" class="btn">Load Example Sample</button>
+      <div id="fileList" class="file-list"></div>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section class="controls">
+      <label>Questions per test:
+        <select id="nQuestions">
+          <option>10</option><option selected>20</option><option>30</option><option>50</option>
+        </select>
+      </label>
+      <button id="build" class="btn primary">Build & Merge Bank</button>
+      <button id="exportBank" class="btn">Export Bank (JSON)</button>
+    </section>
+
+    <section id="testArea" class="test-area hidden">
+      <div class="test-header">
+        <div><strong id="testTitle">Merged DECA Test</strong></div>
+        <div class="timer" id="timer">01:30:00</div>
+      </div>
+
+      <div id="quizContainer" class="quiz"></div>
+
+      <div class="pager">
+        <button id="prevBtn" class="btn">Prev</button>
+        <button id="nextBtn" class="btn">Next</button>
+        <button id="variantBtn" class="btn">Create Variant from Similar</button>
+      </div>
+
+      <div class="test-actions">
+        <button id="startBtn" class="btn primary">Start Test (1h30m)</button>
+        <button id="submitBtn" class="btn" disabled>Submit</button>
+        <button id="newTestBtn" class="btn">New Random Test</button>
+      </div>
+    </section>
+
+    <footer>
+      <small>Static GitHub Pages-ready. OCR uses Tesseract.js (client-side) — may be slow on large PDFs. DOCX parsed with Mammoth. Grading uses parsed answers when available.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

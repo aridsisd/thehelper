@@ -1,0 +1,23 @@
+:root{--bg:#071026;--card:#07152a;--accent:#06b6d4;--muted:#9aa8b6;--white:#eef6fb}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;background:linear-gradient(180deg,#021025,#071026);color:var(--white);margin:0;padding:28px;}
+.container{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:28px}
+.lead{color:var(--muted);margin-top:6px}
+.uploader{margin-top:18px;background:rgba(255,255,255,0.02);padding:14px;border-radius:10px}
+.btn{display:inline-block;background:transparent;color:var(--accent);border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;cursor:pointer;margin-right:8px}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#021022;border:none}
+.file-list{margin-top:10px;color:var(--muted)}
+.status{margin-top:8px;color:var(--muted)}
+.controls{margin-top:12px}
+.test-area{margin-top:18px;background:rgba(255,255,255,0.02);padding:18px;border-radius:12px}
+.test-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.timer{font-weight:700;background:#071933;padding:8px 12px;border-radius:8px;color:var(--accent)}
+.quiz{min-height:200px;padding-right:8px}
+.q{padding:12px;border-radius:8px;margin-bottom:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03)}
+.q .prompt{font-weight:700;margin-bottom:8px}
+.choices label{display:block;margin:6px 0;cursor:pointer;color:var(--white)}
+.pager{margin-top:10px}
+.test-actions{margin-top:12px}
+.hidden{display:none}
+footer{margin-top:26px;color:var(--muted)}
